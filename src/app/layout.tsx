@@ -1,4 +1,6 @@
+import Header from "@/components/Header";
 import { ConvexClientProvider } from "@/provider/ConvexClientProvider";
+import { ThemeProvider } from "@/provider/ThemeProvider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -24,11 +26,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ja" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ConvexClientProvider>{children}</ConvexClientProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ConvexClientProvider>
+            <div className="max-w-7xl mx-auto mt-2">
+              <Header />
+              {children}
+            </div>
+          </ConvexClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -22,15 +22,21 @@ export default function Home() {
   };
 
   return (
-    <main className="max-w-7xl mx-auto mt-2">
+    <>
       <div className="flex flex-col gap-4">
-        {tasks?.map((task) => (
-          <Card key={task._id}>
-            <CardContent>
-              <p>{task.text}</p>
-            </CardContent>
-          </Card>
-        ))}
+        {!tasks ? (
+          <div className="flex justify-center items-center h-full">
+            <p>Loading...</p>
+          </div>
+        ) : (
+          tasks?.map((task) => (
+            <Card key={task._id}>
+              <CardContent>
+                <p>{task.text}</p>
+              </CardContent>
+            </Card>
+          ))
+        )}
       </div>
 
       <form
@@ -44,6 +50,6 @@ export default function Home() {
         />
         <Button variant={"outline"}>Create</Button>
       </form>
-    </main>
+    </>
   );
 }
