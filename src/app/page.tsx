@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { api } from "../../convex/_generated/api";
@@ -19,21 +22,27 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      {tasks?.map((task) => (
-        <div key={task._id}>
-          <h1 className="text-white">{task.text}</h1>
-        </div>
-      ))}
+    <main className="max-w-7xl mx-auto mt-2">
+      <div className="flex flex-col gap-4">
+        {tasks?.map((task) => (
+          <Card key={task._id}>
+            <CardContent>
+              <p>{task.text}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
+      <form
+        onSubmit={handleSubmit}
+        className="flex gap-2 mt-4 items-center flex-col justify-center"
+      >
+        <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="border"
+          className="max-w-sm"
         />
-        <button type="submit">Create</button>
+        <Button variant={"outline"}>Create</Button>
       </form>
     </main>
   );
